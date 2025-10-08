@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFISA</title>
+    <link rel="icon" href="https://i.postimg.cc/ZnJgnpNc/prof.jpg" type="image/x-icon"> <!-- Añadir favicon -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #E0E0E0; /* Color de fondo general */
+        }
+        header {
+            background-color: #07004b; /* Color del encabezado */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            width: 300px;
+            height: auto;
+        }
+        nav {
+            margin: 20px 0;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+        }
+        section {
+            padding: 20px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            justify-items: center; /* Centra las imágenes en la cuadrícula */
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer; /* Cambia el cursor al pasar sobre la imagen */
+        }
+        footer {
+            background-color: #003A70; /* Color del pie de página */
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        /* Estilos del modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            color: white;
+            font-size: 18px;
+            transition: 0.6s ease;
+            user-select: none;
+        }
+        .next {
+            right: 25px;
+        }
+        .prev {
+            left: 25px;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .close:hover, .next:hover, .prev:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="profisa.mp4" type="video/mp4">
+    </video>
+    <header>
+        <div class="header-content">
+            <img src="https://i.postimg.cc/ZnJgnpNc/prof.jpg" alt="Logo PROFISA" class="logo">
+        </div>
+        <nav>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="nosotros">
+        <center>
+            <h2>Nuestra Misión</h2>
+            <p>Ser solución en servicios multidisciplinarios industriales, de manera segura, profesional y confiable, sumando así, al logro de los objetivos de las empresas multinacionales</p>
+
+            <h2>Nuestra Visión</h2>
+            <p>Nuestros clientes nos reconocerán por nuestra calidad, servicio, seguridad y resultados, fundamentado en un equipo de alto desempeño con sentido humano.</p>
+        </center>
+    </section>
+
+    <section id="servicios">
+        <center>
+            <h2>Servicios</h2>
+        </center>
+        <ul>
+            <h2>Obra Mecánica</h2>
+            <li><p>Estructuras y plataformas de servicio</p></li>
+            <li><p>Líneas de servicio y proceso</p></li>
+            <p>- Acero al carbón</p>
+            <p>- Acero inoxidable</p>
+            <p>- Galvanizado</p>
+            <p>- PVC/CPVC </p>
+            <li><p>Traslado de equipos</p></li>
+            <li><p>Ductos y sistemas HVAC</p></li>
+            <li><p>Maniobras y montaje de equipos</p></li>
+            <li><p>Aislamiento térmico y acústico</p></li>
+            <li><p>Transportadores (líneas de producción)</p></li>
+            <li><p>Piezas metal-mecánicas</p></li>
+
+       
+
+
+
+        </ul>
+    </section>
+
+          <section id="proyectos">
+        <h2>Proyectos Destacados</h2>
+        <div class="gallery">
+            <img src="https://i.postimg.cc/d0YrCBWq/mec1.jpg" alt="Proyecto 1" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/0Q5SWN1P/mec10.jpg" alt="Proyecto 2" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/76PzsLrG/mec11.jpg" alt="Proyecto 3" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/Tw2b7Pv5/mec12.jpg" alt="Proyecto 4" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/XJN5Hv6C/mec13.jpg" alt="Proyecto 5" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/V67C3czt/mec14.jpg" alt="Proyecto 6" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/bvhknT6R/mec2.jpg" alt="Proyecto 7" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/8CmWm63v/mec3.jpg" alt="Proyecto 8" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/tgjW65r2/mec4.jpg" alt="Proyecto 9" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/ZqSpNcfH/mec5.jpg" alt="Proyecto 10" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/tgNPNxfd/mec6.jpg" alt="Proyecto 11" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/FKVcVL84/mec7.jpg" alt="Proyecto 12" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/6QfRfvSj/mec8.jpg" alt="Proyecto 13" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/tgNPNxwy/mec9.jpg" alt="Proyecto 14" onclick="openModal(this)">
+        </div>
+    </section>
+
+    <section id="servicios">
+        <ul>
+            <h2>Obra Eléctrica</h2>
+            <li><p>Alimentadores</p></li>
+            <li><p>Contactos y Alumbrado</p></li>
+            <li><p>Sistema de Tierras y Pararrayos</p></li>
+            <li><p>Redes de Voz y Datos</p></li>
+            <li><p>Tableros de Distribución y Control</p></li>
+            <li><p>CCM’s y Subestaciones Eléctricas</p></li>
+            <li><p>Fuerza y Control de Motores</p></li>
+            <li><p>Control y Automatización</p></li>
+            <li><p>Instrumentación</p></li>
+            <li><p>Baja, media y alta tensión</p></li>
+            <li><p>Mantenimiento a Subestaciones</p></li>
+    
+             
+
+        </ul>
+    </section>
+
+    <section id="proyectos">
+        <h2>Proyectos Destacados</h2>
+        <div class="gallery">
+            <img src="https://i.postimg.cc/J76V0YTH/ele1.jpg" alt="Proyecto 1" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/JhqYgtv1/ele11.jpg" alt="Proyecto 2" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/k4Y1Jz7Z/ele13.jpg" alt="Proyecto 3" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/ZRs7b2JG/ele14.jpg" alt="Proyecto 4" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/RFpsSyMB/ele15.jpg" alt="Proyecto 5" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/RFpsSyMq/ele16.jpg" alt="Proyecto 6" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/L6cWgcjY/ele2.jpg" alt="Proyecto 7" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/FsM6kM0X/ele7.jpg" alt="Proyecto 8" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/T1ykp0w9/elec4.jpg" alt="Proyecto 9" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/hvH2xmzM/elec10.jpg" alt="Proyecto 10" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/htV5L208/ele9.jpg" alt="Proyecto 11" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/nr637m9J/elec13.jpg" alt="Proyecto 12" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/HnJSVzxn/elec3.jpg" alt="Proyecto 13" onclick="openModal(this)"> 
+            <img src="https://i.postimg.cc/SRXZJdsV/elec5.jpg" alt="Proyecto 13" onclick="openModal(this)">            
+            
+        </div>
+    </section>
+
+
+
+    <section id="servicios">
+        <ul>
+            <h2>Obra Civil</h2>
+            <li><p>Cuartos de malla, panel, lámina</p></li>
+            <li><p>Cimentaciones y bases de equipos</p></li>
+            <li><p>Pisos</p></li>
+            <li><p>Trincheras y registros</p></li>
+            <li><p>Pintura</p></li>
+            <li><p>Remodelaciones de oficinas</p></li>
+            <li><p>Techumbre, losas, plafón</p></li>
+            <li><p>Tablaroca</p></li>
+            <li><p>Demoliciones</p></li>
+
+
+
+        </ul>
+    </section>
+
+     <section id="proyectos">
+        <h2>Proyectos Destacados</h2>
+        <div class="gallery">
+            <img src="https://i.postimg.cc/RF250NRk/civ1.jpg" alt="Proyecto 1" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/bY2fB9yQ/civ2.jpg" alt="Proyecto 2" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/Y2mBszrD/civ3.jpg" alt="Proyecto 3" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/1RN1jrmj/civ4.jpg" alt="Proyecto 4" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/8krg0mpx/civ5.jpg" alt="Proyecto 5" onclick="openModal(this)">
+            <img src="https://i.postimg.cc/CLTpTn5X/civ6.jpg" alt="Proyecto 6" onclick="openModal(this)">
+                        <img src="https://i.postimg.cc/BQ9f9Pt9/civ7.jpg" alt="Proyecto 6" onclick="openModal(this)">
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>Contáctanos</h2>
+        <p>Ubicación: </p>
+        <p>Teléfono: </p>
+        <p>Correo: </p>
+        <p>Construye con nosotros. Cuéntanos más sobre tu proyecto.</p>
+    </section>
+
+    
+
+
+    <footer>
+        <p>© 2025 PROFISA. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+        <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+        <a class="next" onclick="changeImage(1)">&#10095;</a>
+    </div>
+
+    <script>
+        let currentImageIndex;
+
+        function openModal(img) {
+            const modal = document.getElementById("myModal");
+            const modalImg = document.getElementById("img01");
+            modal.style.display = "block";
+            modalImg.src = img.src;
+            currentImageIndex = [...document.querySelectorAll('.gallery img')].indexOf(img);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("myModal");
+            modal.style.display = "none";
+        }
+
+        function changeImage(direction) {
+            const images = document.querySelectorAll('.gallery img');
+            currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+            const modalImg = document.getElementById("img01");
+            modalImg.src = images[currentImageIndex].src;
+        }
+    </script>
+</body>
+</html>
